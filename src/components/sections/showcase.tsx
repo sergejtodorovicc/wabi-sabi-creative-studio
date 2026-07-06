@@ -123,6 +123,8 @@ function ShowcaseCard({ item }: { item: typeof items[0] }) {
           alt={`${item.tag} for ${item.label} — AI-generated concept by SÉANCE, not affiliated with ${item.label}`}
           className="w-full h-full object-cover transition-transform duration-500"
           style={{ transform: hovered ? 'scale(1.04)' : 'scale(1)' }}
+          loading="lazy"
+          decoding="async"
         />
         {/* Tag chip */}
         <div className="absolute top-3 left-3">

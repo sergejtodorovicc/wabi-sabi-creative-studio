@@ -244,6 +244,8 @@ export default function CaseStudies() {
                               src={card.src}
                               alt={`AI-generated ${card.tag.toLowerCase()} for ${c.client} — concept only, not affiliated with ${c.client}`}
                               className="w-full h-auto block"
+                              loading="lazy"
+                              decoding="async"
                             />
                           </div>
                         ))}

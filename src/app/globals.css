@@ -21,9 +21,44 @@ html {
   color: var(--text-primary);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
 }
 
 body { background: var(--bg); overflow-x: hidden; }
+
+/* Brand-colored text selection */
+::selection { background: rgba(212, 137, 26, 0.35); color: var(--text-primary); }
+
+/* Visible keyboard focus — never remove, always brand-colored */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Anchor targets clear the fixed nav */
+section[id], [id="contact"], [id="services"], [id="process"], [id="work"], [id="about"] {
+  scroll-margin-top: 88px;
+}
+
+/* Headline balance + orphan control */
+h1, h2, h3 { text-wrap: balance; }
+p { text-wrap: pretty; }
+
+/* Skip link — visible only on keyboard focus */
+.skip-link {
+  position: fixed;
+  top: -48px;
+  left: 16px;
+  z-index: 200;
+  padding: 10px 16px;
+  background: var(--accent);
+  color: var(--bg);
+  font-size: 13px;
+  font-weight: 600;
+  transition: top 0.2s ease-out;
+}
+.skip-link:focus { top: 16px; }
 
 /* Lenis */
 html.lenis, html.lenis body { height: auto; }
@@ -89,6 +124,15 @@ html.lenis, html.lenis body { height: auto; }
   border: 1px solid rgba(212, 137, 26, 0.08);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
+  transition: border-color 0.25s ease-out, transform 0.25s ease-out;
+}
+
+/* Tactile press feedback on primary CTAs */
+.pulse-cta, .hero-cta, .nav-cta, .mobile-cta-bar a {
+  transition: transform 0.15s ease-out, opacity 0.2s ease-out;
+}
+.pulse-cta:active, .hero-cta:active, .nav-cta:active, .mobile-cta-bar a:active {
+  transform: scale(0.97);
 }
 
 /* Mask wrapper for text reveal */
@@ -370,4 +414,15 @@ html.lenis, html.lenis body { height: auto; }
   /* Case studies: solution items and result cards fully visible on mobile */
   .cs-solution-item { opacity: 1 !important; }
   .cs-result-card   { opacity: 1 !important; }
+}
+
+/* ─── REDUCED MOTION ────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .grain::before { animation: none; }
+  .pulse-cta { animation: none; }
+  .glitch::before, .glitch::after { animation: none; content: none; }
+  .shimmer { animation: none; }
+  .typewriter-cursor::after { animation: none; }
+  .marquee-track { animation-duration: 120s; }
+  .animate-pulse, [class*='animate-'] { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
 }

@@ -8,7 +8,7 @@ const links: Record<string, { label: string; href: string }[]> = {
   ],
   Company: [
     { label: 'About', href: '#about' },
-    { label: 'Process', href: '#' },
+    { label: 'Process', href: '#process' },
     { label: 'Work', href: '#work' },
     { label: 'Contact', href: '#contact' },
   ],
@@ -51,7 +51,7 @@ export default function Footer() {
                   <li key={item.label}>
                     <a
                       href={item.href}
-                      className="text-sm text-text-muted hover:text-text-primary transition-colors duration-200"
+                      className="inline-block py-1 text-sm text-text-muted hover:text-text-primary transition-colors duration-200"
                     >
                       {item.label}
                     </a>

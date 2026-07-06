@@ -146,7 +146,7 @@ const tl = gsap.timeline({
           </div>
         </div>
 
-        <div className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-25">
+        <div className="absolute bottom-10 left-1/2 -translate-x-1/2 hidden md:flex flex-col items-center gap-2 opacity-25" aria-hidden="true">
           <span className="label text-[10px]">Scroll</span>
           <div className="w-px h-10 bg-text-muted animate-pulse" />
         </div>

@@ -22,7 +22,7 @@ export default function Home() {
     <>
       <GlobalParticles />
       <Nav />
-      <main>
+      <main id="main">
         <Hero />
         <Problem />
         <LogoRail />

@@ -56,6 +56,7 @@ export default function FAQ() {
                 <button
                   className="w-full flex items-center justify-between px-6 py-5 text-left"
                   onClick={() => setOpen(open === i ? null : i)}
+                  aria-expanded={open === i}
                 >
                   <span className="font-semibold text-text-primary pr-8">{faq.q}</span>
                   <span
@@ -67,7 +68,7 @@ export default function FAQ() {
                 </button>
                 <div
                   style={{
-                    maxHeight: open === i ? 300 : 0,
+                    maxHeight: open === i ? 500 : 0,
                     overflow: 'hidden',
                     transition: 'max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1)',
                   }}

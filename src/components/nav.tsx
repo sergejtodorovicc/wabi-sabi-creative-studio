@@ -37,6 +37,8 @@ export default function Nav() {
   const logoText = 'SÉANCE'
 
   return (
+    <>
+    <a href="#main" className="skip-link">Skip to content</a>
     <nav
       ref={navRef}
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
@@ -78,8 +80,9 @@ export default function Nav() {
           <div className="flex items-center gap-3">
             <button
               onClick={() => setMenuOpen(!menuOpen)}
-              className="md:hidden flex flex-col gap-1.5 p-2"
+              className="md:hidden flex flex-col justify-center items-center gap-1.5 w-11 h-11 -mr-2"
               aria-label="Menu"
+              aria-expanded={menuOpen}
             >
               <span className={`w-5 h-px bg-text-primary transition-all duration-300 ${menuOpen ? 'rotate-45 translate-y-2' : ''}`} />
               <span className={`w-5 h-px bg-text-primary transition-all duration-300 ${menuOpen ? 'opacity-0' : ''}`} />
@@ -120,5 +123,6 @@ export default function Nav() {
         </div>
       )}
     </nav>
+    </>
   )
 }

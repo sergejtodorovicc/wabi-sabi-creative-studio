@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
@@ -10,6 +10,7 @@ export default function FinalCTA() {
   const sectionRef = useRef<HTMLElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const animRef = useRef<number>(0)
+  const [sent, setSent] = useState(false)
 
   // ── Particle starfield ──
   useEffect(() => {
@@ -168,26 +169,51 @@ export default function FinalCTA() {
           </p>
 
           {/* Contact form */}
+          {sent ? (
+            <div
+              className="cta-buttons max-w-lg glass rounded-2xl p-8 border"
+              style={{ borderColor: 'rgba(212,137,26,0.3)' }}
+              role="status"
+            >
+              <div className="flex items-center gap-3 mb-3">
+                <div className="w-8 h-8 rounded-full bg-accent/10 border border-accent/30 flex items-center justify-center shrink-0">
+                  <span className="text-accent text-sm font-bold">✓</span>
+                </div>
+                <span className="text-text-primary font-semibold">Message sent.</span>
+              </div>
+              <p className="text-text-muted text-sm leading-relaxed">
+                We reply within 24 hours. Your first séance could be live this week.
+              </p>
+            </div>
+          ) : (
           <form
             className="cta-buttons opacity-0 flex flex-col gap-4 max-w-lg"
-            onSubmit={(e) => { e.preventDefault(); alert('Message sent! We will be in touch within 24 hours.') }}
+            onSubmit={(e) => { e.preventDefault(); setSent(true) }}
           >
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <input
                 type="text"
+                name="name"
+                autoComplete="name"
+                aria-label="Your name"
                 placeholder="Your name"
                 required
-                className="bg-transparent border border-border text-text-primary px-4 py-3 text-sm placeholder:text-text-muted focus:border-accent focus:outline-none transition-colors"
+                className="bg-transparent border border-border text-text-primary px-4 py-3.5 text-sm placeholder:text-text-muted focus:border-accent focus:outline-none transition-colors"
               />
               <input
                 type="email"
+                name="email"
+                autoComplete="email"
+                aria-label="Work email"
                 placeholder="Work email"
                 required
-                className="bg-transparent border border-border text-text-primary px-4 py-3 text-sm placeholder:text-text-muted focus:border-accent focus:outline-none transition-colors"
+                className="bg-transparent border border-border text-text-primary px-4 py-3.5 text-sm placeholder:text-text-muted focus:border-accent focus:outline-none transition-colors"
               />
             </div>
             <select
-              className="bg-bg border border-border text-text-muted px-4 py-3 text-sm focus:border-accent focus:outline-none transition-colors appearance-none"
+              name="ad-spend"
+              aria-label="Monthly ad spend"
+              className="bg-bg border border-border text-text-muted px-4 py-3.5 text-sm focus:border-accent focus:outline-none transition-colors appearance-none"
             >
               <option value="">Monthly ad spend</option>
               <option value="<10k">Under €10K/month</option>
@@ -201,8 +227,13 @@ export default function FinalCTA() {
             >
               Book a Session →
             </button>
-            <p className="text-text-muted text-xs mt-2">Or email us directly: hello@seance.studio · We reply within 24h</p>
+            <p className="text-text-muted text-xs mt-2">
+              Or email us directly:{' '}
+              <a href="mailto:hello@seance.studio" className="underline underline-offset-2 hover:text-text-primary transition-colors">hello@seance.studio</a>
+              {' '}· We reply within 24h
+            </p>
           </form>
+          )}
         </div>
       </div>
     </section>
