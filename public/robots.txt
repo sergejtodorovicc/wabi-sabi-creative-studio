@@ -13,4 +13,4 @@ Allow: /
 User-agent: ClaudeBot
 Allow: /
 
-Sitemap: https://seance.studio/sitemap.xml
+Sitemap: https://byseance.com/sitemap.xml

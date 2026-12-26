@@ -1,56 +1,21 @@
 import type { Config } from 'tailwindcss'
 
 const config: Config = {
-  content: [
-    './src/pages/**/*.{js,ts,jsx,tsx,mdx}',
-    './src/components/**/*.{js,ts,jsx,tsx,mdx}',
-    './src/app/**/*.{js,ts,jsx,tsx,mdx}',
-  ],
+  content: ['./src/**/*.{ts,tsx}'],
   theme: {
     extend: {
       colors: {
-        bg:              '#0A0705',
-        surface:         '#150E09',
-        border:          '#2E1F12',
-        'text-primary':  '#F2EAE0',
-        'text-muted':    '#9B8878',
-        accent:          '#D4891A',
-        'accent-premium':'#F0C060',
-        danger:          '#C44028',
+        carbon: { DEFAULT: '#171613', deep: '#100F0D', raised: '#211F1B' },
+        cream: { DEFAULT: '#E0D0B0', raised: '#E9DCC2', deep: '#CFBE9B' },
+        // text roles on cream
+        ink: { 2: '#4A4437', 3: '#5F5746', idle: '#7F725A' },
+        // text roles on carbon
+        bone: { 2: '#B3A68B', 3: '#8F856F' },
+        lamp: '#D9541E',
       },
-      fontFamily: {
-        sans:    ['var(--font-inter)', 'system-ui', 'sans-serif'],
-        body:    ['var(--font-inter)', 'system-ui', 'sans-serif'],
-        display: ['var(--font-fraunces)', 'Georgia', 'serif'],
-        serif:   ['var(--font-fraunces)', 'Georgia', 'serif'],
-        mono:    ['var(--font-mono)', 'monospace'],
-      },
-      fontSize: {
-        'display': ['clamp(64px, 10vw, 160px)', { lineHeight: '0.92', letterSpacing: '-0.04em' }],
-        'display-sm': ['clamp(48px, 7vw, 110px)', { lineHeight: '0.92', letterSpacing: '-0.03em' }],
-        'heading': ['clamp(36px, 5vw, 72px)', { lineHeight: '1.05', letterSpacing: '-0.02em' }],
-      },
-      keyframes: {
-        'marquee': {
-          '0%': { transform: 'translateX(0%)' },
-          '100%': { transform: 'translateX(-50%)' },
-        },
-        'pulse-slow': {
-          '0%, 100%': { opacity: '1' },
-          '50%': { opacity: '0.5' },
-        },
-        'float': {
-          '0%, 100%': { transform: 'translateY(0px)' },
-          '50%': { transform: 'translateY(-12px)' },
-        },
-      },
-      animation: {
-        'marquee': 'marquee 30s linear infinite',
-        'pulse-slow': 'pulse-slow 3s ease-in-out infinite',
-        'float': 'float 4s ease-in-out infinite',
-        'float-delayed': 'float 4s ease-in-out 1.5s infinite',
-        'float-slow': 'float 6s ease-in-out 0.8s infinite',
-      },
+      fontFamily: { sans: ['var(--font-bricolage)', 'system-ui', 'sans-serif'] },
+      borderRadius: { control: '10px', frame: '8px', panel: '16px' },
+      transitionTimingFunction: { out: 'cubic-bezier(0.22, 1, 0.36, 1)' },
     },
   },
   plugins: [],

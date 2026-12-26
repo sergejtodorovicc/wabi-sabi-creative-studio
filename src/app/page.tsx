@@ -1,45 +1,30 @@
-import GlobalParticles from '@/components/global-particles'
+import { FilmProvider } from '@/components/film-dialog'
 import Nav from '@/components/nav'
-import Hero from '@/components/sections/hero'
-import LogoRail from '@/components/sections/logo-rail'
-import Problem from '@/components/sections/problem'
-import Shift from '@/components/sections/shift'
-import System from '@/components/sections/system'
-import Process from '@/components/sections/process'
-import CaseStudies from '@/components/sections/case-studies'
-import Showcase from '@/components/sections/showcase'
-import WhyUs from '@/components/sections/why-us'
-import Services from '@/components/sections/services'
-import SocialProof from '@/components/sections/social-proof'
-import FAQ from '@/components/sections/faq'
-import Founder from '@/components/sections/founder'
-import FinalCTA from '@/components/sections/final-cta'
-import Footer from '@/components/footer'
-import MobileCTA from '@/components/mobile-cta'
+import Hero from '@/components/scenes/hero'
+import Lamp from '@/components/scenes/lamp'
+import Services from '@/components/scenes/services'
+import Playhead from '@/components/scenes/playhead'
+import Build from '@/components/scenes/build'
+import Shapes from '@/components/scenes/shapes'
+import Questions from '@/components/scenes/questions'
+import Contact from '@/components/scenes/contact'
+import Footer from '@/components/scenes/footer'
 
 export default function Home() {
   return (
-    <>
-      <GlobalParticles />
+    <FilmProvider>
       <Nav />
-      <main id="main">
+      <main>
         <Hero />
-        <Problem />
-        <LogoRail />
-        <Shift />
-        <System />
-        <Process />
-        <CaseStudies />
-        <Showcase />
-        <WhyUs />
+        <Lamp />
         <Services />
-        <SocialProof />
-        <FAQ />
-        <Founder />
-        <FinalCTA />
+        <Playhead />
+        <Build />
+        <Shapes />
+        <Questions />
+        <Contact />
       </main>
       <Footer />
-      <MobileCTA />
-    </>
+    </FilmProvider>
   )
 }

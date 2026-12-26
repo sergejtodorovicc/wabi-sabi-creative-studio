@@ -2,127 +2,109 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { gsap } from 'gsap'
+import Logo from './logo'
 
-const links = ['Work', 'Services', 'Process', 'About']
+const links = [
+  { href: '#services', label: 'Services' },
+  { href: '#how', label: 'How it works' },
+  { href: '#questions', label: 'Questions' },
+]
 
+/** The bar takes its color from the section under it (data-nav) and hides while you scroll down */
 export default function Nav() {
-  const navRef = useRef<HTMLElement>(null)
-  const [scrolled, setScrolled] = useState(false)
-  const [menuOpen, setMenuOpen] = useState(false)
+  const bar = useRef<HTMLElement>(null)
+  const [dark, setDark] = useState(false)
+  const [open, setOpen] = useState(false)
 
   useEffect(() => {
-    if (window.innerWidth >= 768) {
-      const letters = navRef.current?.querySelectorAll('.nav-letter')
-      if (letters) {
-        gsap.fromTo(letters,
-          { opacity: 0, y: -10 },
-          { opacity: 1, y: 0, duration: 0.6, stagger: 0.04, ease: 'power3.out', delay: 0.3 }
-        )
+    let lastY = window.scrollY
+    let hidden = false
+    let shown = ''
+    const tick = () => {
+      const y = window.scrollY
+      const dy = y - lastY
+      if (Math.abs(dy) > 6) {
+        const next = dy > 0 && y > 200
+        if (next !== hidden) {
+          hidden = next
+          bar.current?.toggleAttribute('data-hidden', hidden)
+        }
+        lastY = y
       }
-      gsap.fromTo('.nav-links-item',
-        { opacity: 0, y: -8 },
-        { opacity: 1, y: 0, duration: 0.5, stagger: 0.07, ease: 'power3.out', delay: 0.6 }
-      )
-      gsap.fromTo('.nav-cta',
-        { opacity: 0, scale: 0.9 },
-        { opacity: 1, scale: 1, duration: 0.5, ease: 'power3.out', delay: 0.9 }
-      )
+      let theme = 'light'
+      document.querySelectorAll<HTMLElement>('[data-nav]').forEach((el) => {
+        const r = el.getBoundingClientRect()
+        if (r.top <= 40 && r.bottom > 40) theme = el.dataset.nav as string
+      })
+      if (theme !== shown) {
+        shown = theme
+        setDark(theme === 'dark')
+      }
     }
-
-    const handleScroll = () => setScrolled(window.scrollY > 80)
-    window.addEventListener('scroll', handleScroll)
-    return () => window.removeEventListener('scroll', handleScroll)
+    gsap.ticker.add(tick)
+    return () => gsap.ticker.remove(tick)
   }, [])
 
-  const logoText = 'SÉANCE'
+  useEffect(() => {
+    if (!open) return
+    const esc = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false)
+    window.addEventListener('keydown', esc)
+    return () => window.removeEventListener('keydown', esc)
+  }, [open])
+
+  const onDark = dark || open
 
   return (
     <>
-    <a href="#main" className="skip-link">Skip to content</a>
-    <nav
-      ref={navRef}
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-        scrolled
-          ? 'backdrop-blur-xl border-b border-border bg-bg/80'
-          : 'bg-transparent'
-      }`}
-    >
-      <div className="container">
-        <div className="flex items-center justify-between h-16 md:h-20">
-          {/* Logo */}
-          <a href="#" className="flex items-center gap-1 group">
-            {logoText.split('').map((char, i) => (
-              <span
-                key={i}
-                className="nav-letter text-sm font-bold tracking-widest text-text-primary opacity-0 transition-colors duration-200 group-hover:text-accent"
-                style={{ transitionDelay: `${i * 20}ms` }}
-              >
-                {char}
-              </span>
-            ))}
-            <span className="nav-letter ml-1 accent-dot opacity-0" />
+      <a href="#main" className="skip btn btn-ink">Skip to content</a>
+      <header
+        ref={bar}
+        className={`fixed inset-x-0 top-0 z-50 transition-[transform,color] duration-300 ease-out ${
+          open ? '' : 'data-[hidden]:-translate-y-full'
+        } ${onDark ? 'text-cream' : 'text-carbon'}`}
+      >
+        <div className="wrap relative z-10 flex h-[72px] items-center justify-between">
+          <a href="#main" aria-label="Wabi Sabi, back to top" onClick={() => setOpen(false)}>
+            <Logo className="h-10 w-auto" />
           </a>
-
-          {/* Links — desktop only */}
-          <div className="hidden md:flex items-center gap-8">
-            {links.map((link) => (
-              <a
-                key={link}
-                href={`#${link.toLowerCase()}`}
-                className="nav-links-item opacity-0 text-sm text-text-muted hover:text-text-primary transition-colors duration-200 tracking-wide"
-              >
-                {link}
+          <nav aria-label="Main" className="hidden items-center gap-8 text-[15px] md:flex">
+            {links.map((l) => (
+              <a key={l.href} href={l.href} className="underline-offset-4 hover:underline">
+                {l.label}
               </a>
             ))}
-          </div>
-
-          {/* Right side: hamburger (mobile) + CTA (desktop) */}
-          <div className="flex items-center gap-3">
-            <button
-              onClick={() => setMenuOpen(!menuOpen)}
-              className="md:hidden flex flex-col justify-center items-center gap-1.5 w-11 h-11 -mr-2"
-              aria-label="Menu"
-              aria-expanded={menuOpen}
-            >
-              <span className={`w-5 h-px bg-text-primary transition-all duration-300 ${menuOpen ? 'rotate-45 translate-y-2' : ''}`} />
-              <span className={`w-5 h-px bg-text-primary transition-all duration-300 ${menuOpen ? 'opacity-0' : ''}`} />
-              <span className={`w-5 h-px bg-text-primary transition-all duration-300 ${menuOpen ? '-rotate-45 -translate-y-2' : ''}`} />
-            </button>
-            <a
-              href="#contact"
-              className="nav-cta opacity-0 hidden md:inline-flex text-sm font-medium px-5 py-2.5 border border-accent text-accent hover:bg-accent hover:text-bg transition-all duration-200 tracking-wide"
-            >
-              Book a Call →
+            <a href="#contact" className={`btn h-10 px-4 ${onDark ? 'btn-cream' : 'btn-ink'}`}>
+              Start a project
             </a>
-          </div>
+          </nav>
+          <button
+            type="button"
+            className="btn -mr-2 h-11 px-3 md:hidden"
+            aria-expanded={open}
+            aria-controls="menu"
+            onClick={() => setOpen((v) => !v)}
+          >
+            {open ? 'Close' : 'Menu'}
+          </button>
         </div>
-      </div>
-
-      {/* Mobile drawer */}
-      {menuOpen && (
-        <div className="md:hidden border-t border-border bg-bg/95 backdrop-blur-xl">
-          <div className="container py-6 flex flex-col gap-6">
-            {links.map(link => (
-              <a
-                key={link}
-                href={`#${link.toLowerCase()}`}
-                onClick={() => setMenuOpen(false)}
-                className="text-lg text-text-muted hover:text-text-primary transition-colors"
-              >
-                {link}
+        <div
+          id="menu"
+          className={`fixed inset-0 h-[100svh] bg-carbon px-5 pb-8 pt-28 transition-[opacity,visibility] duration-200 ease-out md:hidden ${
+            open ? 'visible opacity-100' : 'invisible opacity-0'
+          }`}
+        >
+          <nav aria-label="Mobile" className="flex h-full flex-col gap-2">
+            {links.map((l) => (
+              <a key={l.href} href={l.href} className="title py-2" onClick={() => setOpen(false)}>
+                {l.label}
               </a>
             ))}
-            <a
-              href="#contact"
-              onClick={() => setMenuOpen(false)}
-              className="mt-2 inline-flex items-center gap-2 px-5 py-3 border border-accent text-accent text-sm font-medium w-fit"
-            >
-              Book a Call →
+            <a href="#contact" className="btn btn-cream mt-auto" onClick={() => setOpen(false)}>
+              Start a project
             </a>
-          </div>
+          </nav>
         </div>
-      )}
-    </nav>
+      </header>
     </>
   )
 }
